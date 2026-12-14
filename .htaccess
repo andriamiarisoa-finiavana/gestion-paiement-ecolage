@@ -1,0 +1,17 @@
+# Gestion Paiement Écolage ISINFO — réécriture des adresses vers index.php
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Fichiers sensibles inaccessibles
+    RewriteRule ^(app|views|outils|sql)(/|$) - [F,L]
+    RewriteRule ^\.env - [F,L]
+    # Les fichiers existants (css, images, photos) sont servis directement
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
